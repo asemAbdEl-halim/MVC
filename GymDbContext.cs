@@ -1,4 +1,7 @@
-﻿using System.Numerics;
+﻿using Microsoft.EntityFrameworkCore;
+using MVC.Configrations;
+using MVC.Entities;
+using System.Numerics;
 using System.Reflection.Emit;
 using static System.Collections.Specialized.BitVector32;
 
@@ -17,7 +20,7 @@ namespace MVC
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer(
-                "Server=.\\SQLEXPRESS;Database=GymSystem;Trusted_Connection=True;TrustServerCertificate=True;");
+                "Server=.\\SQLEXPRESS;Database=GymSystemDB;Trusted_Connection=True;TrustServerCertificate=True;");
         }
 
 

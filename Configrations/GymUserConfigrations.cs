@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using MVC.Entities;
 
 namespace MVC.Configrations
@@ -30,6 +31,11 @@ namespace MVC.Configrations
                 T.HasCheckConstraint("GymUser_PhoneCheck", "LEN(Phone) = 11 AND (Phone Like'010%' OR Phone Like'011%' OR Phone Like'012%' OR Phone Like'015%')");
 
             });
+        }
+
+        internal void Configure(EntityTypeBuilder<Trainer> builder)
+        {
+            throw new NotImplementedException();
         }
     }
 }

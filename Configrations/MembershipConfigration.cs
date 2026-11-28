@@ -1,4 +1,6 @@
-﻿using MVC.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using MVC.Entities;
 
 namespace MVC.Configrations
 {
@@ -10,8 +12,6 @@ namespace MVC.Configrations
 
             builder.Property(X => X.CreatedDate)
                 .HasDefaultValueSql("GETDATE()");
-
-
         }
     }
 }

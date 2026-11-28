@@ -32,10 +32,5 @@ namespace MVC.Configrations
 
             });
         }
-
-        internal void Configure(EntityTypeBuilder<Trainer> builder)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

@@ -45,5 +45,11 @@ namespace MVC.Controllers
             return Json("Hello from Json Action");
         }
         #endregion
+
+        [HttpGet]
+        public IActionResult Search(int id , string name)
+        {
+            return View();
+        }
     }
 }

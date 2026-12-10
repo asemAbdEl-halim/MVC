@@ -6,7 +6,11 @@ namespace MVC.Repositories.Classes
 {
     public class PlanRepository : IPlanRepository
     {
-        private readonly GymDbContext dbContext = new();
+        public PlanRepository(GymDbContext dbContext)
+        {
+            this.dbContext = dbContext;
+        } 
+
         public async Task<IEnumerable<Plan>> GetAllAsync(CancellationToken ct = default)
         {
             return await dbContext.Plans.AsNoTracking().ToListAsync();

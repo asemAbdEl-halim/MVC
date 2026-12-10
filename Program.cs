@@ -1,3 +1,6 @@
+using MVC.Repositories.Classes;
+using MVC.Repositories.Interfaces;
+
 namespace MVC
 {
     public class Program
@@ -8,6 +11,11 @@ namespace MVC
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            builder.Services.AddDbContext<GymDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 
             var app = builder.Build();
 

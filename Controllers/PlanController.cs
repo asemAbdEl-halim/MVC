@@ -7,11 +7,11 @@ namespace MVC.Controllers
 {
     public class PlanController : Controller
     {
-        private readonly IPlanRepository PlanRepo = new PlanRepository();
-        //public planController(PlanRepository PlanRepo)
-        //{
-        //    this.PlanRepo = PlanRepo;
-        //}
+        private readonly IPlanRepository PlanRepo;
+        public planController(IPlanRepository PlanRepo)
+        {
+            this.PlanRepo = PlanRepo;
+        }
 
         public async Task<IActionResult> Index()
         {

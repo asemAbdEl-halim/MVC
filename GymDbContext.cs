@@ -9,7 +9,7 @@ namespace MVC
 {
     public class GymDbContext : DbContext
     {
-        GymDbContext(DbContextOptions<GymDbContext> options) : base(options) { }
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options) { }
 
 
         public DbSet<Trainer> Trainers { get; set; }

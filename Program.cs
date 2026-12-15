@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 using MVC.Repositories.Classes;
 using MVC.Repositories.Interfaces;
 
@@ -16,6 +17,8 @@ namespace MVC
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+
 
             var app = builder.Build();
 

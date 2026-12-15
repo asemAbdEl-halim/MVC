@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using MVC.Entities;
 using MVC.Repositories.Classes;
 using MVC.Repositories.Interfaces;
+using MVC.ViewModels.Plan;
 
 namespace MVC.Controllers
 {
@@ -19,7 +20,16 @@ namespace MVC.Controllers
         public async Task<IActionResult> Index()
         {
             var plans = await PlanRepo.GetAllAsync();
-            return View(plans);
+            var planVM = plans.Select(p => new PlanViewModel
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                DurationDays = p.DurationDays,
+                Price = p.Price,
+                IsActive = p.IsActive
+            });
+            return View(planVM);
         }
 
         [HttpGet]
@@ -35,18 +45,25 @@ namespace MVC.Controllers
             { 
                 return RedirectToAction(nameof(Index));
             }
-            return View(plan);
+            EditPlanViewModel planVM = new EditPlanViewModel()
+            {
+                Name = plan.Name,
+                Description = plan.Description,
+                DurationDays = plan.DurationDays,
+                Price = plan.Price
+            };
+            return View(planVM);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Edit(Plan plan, CancellationToken ct = default){
+        public async Task<IActionResult> Edit( int id ,EditPlanViewModel plan, CancellationToken ct = default){
         
-            var planDB = await PlanRepo.GetByIdAsync(plan.Id);
+            var planDB = await PlanRepo.GetByIdAsync(id);
             if (planDB is null || !planDB.IsActive)
             {
                 return RedirectToAction(nameof(Index));
             }
-            var hasMembership = await MembershipRepo.AnyAsync(M => M.PlanId == plan.Id && M.EndDate > DateTime.Now, ct);
+            var hasMembership = await MembershipRepo.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct);
             if (hasMembership)
             {
                 return RedirectToAction(nameof(Index));

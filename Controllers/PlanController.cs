@@ -38,11 +38,13 @@ namespace MVC.Controllers
             var plan = await PlanRepo.GetByIdAsync(id , ct);
             if (plan is null || !plan.IsActive)
             {
+                TempData["ErrorMessage"] = "This Plan can't Be Updated !";
                 return RedirectToAction(nameof(Index));
             }
             var hasMembership = await MembershipRepo.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now ,ct);
             if (hasMembership) 
-            { 
+            {
+                TempData["ErrorMessage"] = "This Plan can't Be Updated !";
                 return RedirectToAction(nameof(Index));
             }
             EditPlanViewModel planVM = new EditPlanViewModel()
@@ -61,11 +63,13 @@ namespace MVC.Controllers
             var planDB = await PlanRepo.GetByIdAsync(id);
             if (planDB is null || !planDB.IsActive)
             {
+                TempData["ErrorMessage"] = "This Plan can't Be Updated !";
                 return RedirectToAction(nameof(Index));
             }
             var hasMembership = await MembershipRepo.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct);
             if (hasMembership)
             {
+                TempData["ErrorMessage"] = "This Plan can't Be Updated !";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -77,6 +81,7 @@ namespace MVC.Controllers
             var result = await PlanRepo.UpdateAsync(ct);
             if (result > 0 )
             {
+                TempData["SuccessMessage"] = "Plan updated successfully.";
                 return RedirectToAction(nameof(Index));
             }
 

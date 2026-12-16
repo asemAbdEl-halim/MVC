@@ -3,90 +3,55 @@ using Microsoft.EntityFrameworkCore;
 using MVC.Entities;
 using MVC.Repositories.Classes;
 using MVC.Repositories.Interfaces;
+using MVC.Services.Interfaces;
 using MVC.ViewModels.Plan;
 
 namespace MVC.Controllers
 {
     public class PlanController : Controller
     {
-        private readonly IPlanRepository PlanRepo;
-        private readonly IMembershipRepository MembershipRepo;
-        public PlanController(IPlanRepository PlanRepo , IMembershipRepository MembershipRepo)
+        private readonly IPlanService planService;
+
+        public PlanController(IPlanService planService)
         {
-            this.PlanRepo = PlanRepo;
-            this.MembershipRepo = MembershipRepo;
+            this.planService = planService;
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(CancellationToken ct)
         {
-            var plans = await PlanRepo.GetAllAsync();
-            var planVM = plans.Select(p => new PlanViewModel
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Description = p.Description,
-                DurationDays = p.DurationDays,
-                Price = p.Price,
-                IsActive = p.IsActive
-            });
+            var planVM = await planService.GetAllPlanAsync(ct);
+
             return View(planVM);
         }
 
         [HttpGet]
         public async Task<IActionResult> Edit(int id , CancellationToken ct = default)
         {
-            var plan = await PlanRepo.GetByIdAsync(id , ct);
-            if (plan is null || !plan.IsActive)
+           var planVM = await planService.GetPlanToUpdateAsync(id, ct);
+            if (planVM is null)
             {
                 TempData["ErrorMessage"] = "This Plan can't Be Updated !";
                 return RedirectToAction(nameof(Index));
             }
-            var hasMembership = await MembershipRepo.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now ,ct);
-            if (hasMembership) 
-            {
-                TempData["ErrorMessage"] = "This Plan can't Be Updated !";
-                return RedirectToAction(nameof(Index));
-            }
-            EditPlanViewModel planVM = new EditPlanViewModel()
-            {
-                Name = plan.Name,
-                Description = plan.Description,
-                DurationDays = plan.DurationDays,
-                Price = plan.Price
-            };
             return View(planVM);
         }
 
         [HttpPost]
         public async Task<IActionResult> Edit( int id ,EditPlanViewModel plan, CancellationToken ct = default){
+            if (!ModelState.IsValid) return View(plan);
         
-            var planDB = await PlanRepo.GetByIdAsync(id);
-            if (planDB is null || !planDB.IsActive)
-            {
-                TempData["ErrorMessage"] = "This Plan can't Be Updated !";
-                return RedirectToAction(nameof(Index));
-            }
-            var hasMembership = await MembershipRepo.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now, ct);
-            if (hasMembership)
-            {
-                TempData["ErrorMessage"] = "This Plan can't Be Updated !";
-                return RedirectToAction(nameof(Index));
-            }
+            var result = await planService.UpdatePlanAsync(id, plan, ct);
 
-            planDB.Price = plan.Price;
-            planDB.Description = plan.Description;
-            planDB.DurationDays = plan.DurationDays;
-            planDB.UpdatedDate = DateTime.Now;
-
-            var result = await PlanRepo.UpdateAsync(ct);
-            if (result > 0 )
+            if (result)
             {
                 TempData["SuccessMessage"] = "Plan updated successfully.";
                 return RedirectToAction(nameof(Index));
             }
-
-            ModelState.AddModelError(string.Empty, "Failed to update the plan. Please try again later...");
-            return View(plan);
+            else
+            {
+                ModelState.AddModelError(string.Empty, "Failed to update the plan. Please try again later...");
+                return View(plan);
+            }
         }
     }
 }

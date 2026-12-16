@@ -53,5 +53,19 @@ namespace MVC.Controllers
                 return View(plan);
             }
         }
+
+        public async Task<IActionResult> ToggleStatus(int id , CancellationToken ct = default)
+        {
+            var result = await planService.ToggleActiveStatusAsync(id, ct);
+            if(result)
+            {
+                TempData["SuccessMessage"] = "Plan status toggled successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to Change Plan Status, Please try again later...";
+            }
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

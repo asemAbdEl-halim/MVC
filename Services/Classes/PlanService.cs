@@ -10,7 +10,7 @@ namespace MVC.Services.Classes
         private readonly IPlanRepository PlanRepo;
         private readonly IMembershipRepository MembershipRepo;
 
-        PlanService(IPlanRepository planRepo , IMembershipRepository membershipRepo)
+        public PlanService(IPlanRepository planRepo , IMembershipRepository membershipRepo)
         {
             this.PlanRepo = planRepo;
             this.MembershipRepo = membershipRepo;
@@ -51,6 +51,7 @@ namespace MVC.Services.Classes
             return planVM;
         }
 
+
         public async Task<bool> UpdatePlanAsync(int id, EditPlanViewModel plan ,CancellationToken ct = default)
         {
             var planDB = await PlanRepo.GetByIdAsync(id);
@@ -67,6 +68,20 @@ namespace MVC.Services.Classes
             var result = await PlanRepo.UpdateAsync(ct);
             if (result > 0) return true;
             return false;
+        }
+        public async Task<bool> ToggleActiveStatusAsync(int id, CancellationToken ct = default)
+        {
+            var plan = await PlanRepo.GetByIdAsync(id, ct);
+            if(plan is null) return false;
+
+            var hasMembership = await MembershipRepo.AnyAsync(M => M.PlanId == id && M.EndDate > DateTime.Now);
+            if(hasMembership) return false;
+
+            plan.IsActive = !plan.IsActive;
+            plan.UpdatedDate = DateTime.Now;
+
+            return await PlanRepo.UpdateAsync(ct) > 0;
+
         }
     }
 }

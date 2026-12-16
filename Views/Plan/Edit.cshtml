@@ -1,7 +1,7 @@
 ﻿@using MVC.ViewModels.Plan
 @model EditPlanViewModel
 
-@{ViewData["Title"] = "Plans";
+@{ViewData["Title"] = "Edit Plan";
 }
 
 <div class="page-head">
@@ -50,3 +50,9 @@
     </div>
 </form>
 
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+}

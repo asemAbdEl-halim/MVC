@@ -16,5 +16,10 @@ namespace MVC.Repositories.Classes
         {
             return await dbContext.Members.AsNoTracking().ToListAsync(ct);
         }
+
+        public async Task<Member?> GetByIdAsync(int id, CancellationToken ct = default)
+        {
+            return await dbContext.Members.FindAsync(id,ct);
+        }
     }
 }

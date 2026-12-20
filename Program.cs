@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using MVC.Profiles;
 using MVC.Repositories.Classes;
 using MVC.Repositories.Interfaces;
 using MVC.Services.Classes;
@@ -25,6 +26,10 @@ namespace MVC
 
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(o =>
+            {
+                o.AddProfile(new MappingProfile());
+            });
 
             var app = builder.Build();
 

@@ -22,10 +22,13 @@ namespace MVC
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+
 
 
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerServices, TrainerServices>();
             builder.Services.AddAutoMapper(o =>
             {
                 o.AddProfile(new MappingProfile());

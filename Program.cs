@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using MVC.DataSeeding;
 using MVC.Profiles;
 using MVC.Repositories.Classes;
 using MVC.Repositories.Interfaces;
@@ -9,7 +10,7 @@ namespace MVC
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -29,6 +30,7 @@ namespace MVC
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
             builder.Services.AddScoped<ITrainerServices, TrainerServices>();
+            builder.Services.AddScoped<IMembershipService, MembershipService>();
             builder.Services.AddAutoMapper(o =>
             {
                 o.AddProfile(new MappingProfile());
@@ -36,14 +38,16 @@ namespace MVC
 
             var app = builder.Build();
 
+            await app.MigrateAndSeed();
+
             #region Custom Middlware
             //app.Use(async (context, next) =>
             //   {
             //       Console.WriteLine("Hello");
             //       await next();
             //       Console.WriteLine("Bye");
-               //}); 
-               app.UseMiddleware<CustomMiddlwares.RequestTimingMiddlware>();
+            //}); 
+            app.UseMiddleware<CustomMiddlwares.RequestTimingMiddlware>();
             #endregion
 
             // Configure the HTTP request pipeline.

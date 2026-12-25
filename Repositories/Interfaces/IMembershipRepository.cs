@@ -5,6 +5,8 @@ namespace MVC.Repositories.Interfaces
 {
     public interface IMembershipRepository
     {
-        Task<bool> AnyAsync(Expression<Func<Membership, bool>> expression, CancellationToken ct = default);
+        Task<IEnumerable<Membership>> GetAllAsync(CancellationToken ct = default);
+
+        Task<bool> AnyAsync(Expression<Func<Membership, bool>>? expression, CancellationToken ct = default);
     }
 }

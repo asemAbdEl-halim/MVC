@@ -17,5 +17,10 @@ namespace MVC.Repositories.Classes
         {
            return await dbContext.Memberships.AnyAsync(expression, ct);
         }
+
+        public async Task<IEnumerable<Membership>> GetAllAsync(CancellationToken ct = default)
+        {
+            return await dbContext.Memberships.AsNoTracking().ToListAsync();
+        }
     }
 }

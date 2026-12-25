@@ -49,21 +49,13 @@ namespace MVC.Controllers
                 return View(newMember);
             }
 
-            //TempData["ErrorMessage"] = "Email or Phone already exists";
-            //return View(newMember);
-
-
             TempData["SuccessMessage"] = "Member Created successfully";
             return RedirectToAction(nameof(Index));
         }
         
 
-     // Edit GET
-
         [HttpGet]
-        public async Task<IActionResult> Edit(
-            int id,
-            CancellationToken ct = default)
+        public async Task<IActionResult> Edit(int id,CancellationToken ct = default)
         {
             var result = await memberService.GetMemberForUpdateAsync(id, ct);
 
@@ -77,14 +69,8 @@ namespace MVC.Controllers
             return View(result);
         }
 
-        // Edit POST
-
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(
-            int id,
-            UpdateMemberViewModel updatedMember,
-            CancellationToken ct = default)
+        public async Task<IActionResult> Edit(int id,UpdateMemberViewModel updatedMember,CancellationToken ct = default)
         {
             if (!ModelState.IsValid)
                 return View(updatedMember);
@@ -108,8 +94,6 @@ namespace MVC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Delete GET
-
         [HttpGet]
         public async Task<IActionResult> Delete(int id,CancellationToken ct = default)
         {
@@ -124,8 +108,6 @@ namespace MVC.Controllers
 
             return View(result);
         }
-
-        // Delete POST
 
         [HttpPost]
         [ActionName("Delete")]

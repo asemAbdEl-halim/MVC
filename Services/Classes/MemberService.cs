@@ -97,10 +97,7 @@ namespace MVC.Services.Classes
             return memberVM;
         }
 
-        public async Task<bool> UpdateAsync(
-           int id,
-           UpdateMemberViewModel updateMember,
-           CancellationToken ct = default)
+        public async Task<bool> UpdateAsync(int id,UpdateMemberViewModel updateMember,CancellationToken ct = default)
         {
             var member = await memberRepo.GetByIdAsync(id, ct);
 
